@@ -6,10 +6,10 @@ import {Icon} from "@/components/icon";
 const accountSection=(path:string)=>path==="/account"||path.startsWith("/account/");
 const within=(path:string,href:string)=>path===href||path.startsWith(href+"/");
 
-export function StoreSectionLink({href,className,children}:{href:string;className?:string;children:React.ReactNode}){
+export function StoreSectionLink({href,className,children,label}:{href:string;className?:string;children:React.ReactNode;label?:string}){
  const path=usePathname();
  const active=href==="/account"?accountSection(path)&&!within(path,"/account/orders")&&!within(path,"/account/addresses"):within(path,href);
- return <Link href={href} className={className} aria-current={active?(path===href?"page":"location"):undefined}>{children}</Link>;
+ return <Link href={href} className={className} aria-label={label} aria-current={active?(path===href?"page":"location"):undefined}>{children}</Link>;
 }
 export function CartLink(){
  const {items,ready,openCart}=useCart();const path=usePathname();const count=ready?items.reduce((total,item)=>total+item.quantity,0):0;

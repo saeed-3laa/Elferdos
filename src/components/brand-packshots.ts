@@ -1,0 +1,17 @@
+// Authentic packshots. Provenance and source pages: docs/product-photo-sources.md.
+// Marketing presentation only; never used to infer a catalog SKU or its price.
+export const brandPackshots = {
+  "coca-cola": {name: "كوكاكولا", width: 600, height: 600},
+  pepsi: {name: "بيبسي", width: 231, height: 600},
+  oxi: {name: "مسحوق أوكسي", width: 600, height: 600},
+  "juhayna-milk": {name: "لبن جهينة", width: 136, height: 300},
+  "bekhero-milk": {name: "لبن بخيره", width: 271, height: 300},
+  "juhayna-juice": {name: "عصير جهينة", width: 179, height: 300},
+  "ahmed-el-sheikh": {name: "بن أحمد الشيخ", width: 438, height: 600},
+  "alfanar-sugar": {name: "سكر الفنار", width: 600, height: 503},
+} as const;
+
+export type BrandPackshotId = keyof typeof brandPackshots;
+export function brandPackshotSrc(id: BrandPackshotId, cutout = false) {
+  return `/images/brands/${id}${cutout ? "-cutout" : ""}.webp`;
+}

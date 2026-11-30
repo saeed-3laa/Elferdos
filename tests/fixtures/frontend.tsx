@@ -1,3 +1,7 @@
+import {CatalogView} from "@/components/catalog-view";
+import {CategoryCards} from "@/components/category-cards";
+import {StoreFooter} from "@/components/store-footer";
+import {StoreHero} from "@/components/store-hero";
 import { createRoot } from "react-dom/client";
 import { CartProvider, useCart } from "@/components/cart-provider";
 import { Reorder } from "@/components/order-forms";
@@ -45,14 +49,15 @@ function AdminFixture() {
 }
 function StoreFixture() {
   return <div className="storefront"><StoreHeader home /><main id="main" className="container store-main">
-    <section className="intro"><div><p className="eyebrow">احتياجات محلك</p><h1>جملة على قد شغلك.</h1><p className="intro-copy">طلبية واضحة وأسعار أمامك.</p><a className="button" href="#products">تصفح المنتجات</a></div></section>
+    <StoreHero/>
+    <CategoryCards categories={[{id: category.id, name: "مشروبات غازية"}, {id: "hot-drinks", name: "مشروبات ساخنة"}, {id: "sugar", name: "سكر"}, {id: "cleaning", name: "منظفات"}, {id: "juice", name: "عصائر وألبان"}]} selected={category.id} href={id => `/?category=${id}#products`}/>
     <aside className="offers-banner"><div><h2>العروض</h2><p>سعر واضح قبل وبعد الخصم.</p></div></aside>
     <div className="category-chips"><a className="is-selected" href="#products">كل الأقسام</a><a href="#products">قسم تجريبي</a></div>
     <form className="search-form"><label htmlFor="fixture-search">ابحث عن منتج</label><div><SearchInput id="fixture-search" scope="catalog" label="ابحث عن منتج" placeholder="اسم المنتج أو الكود" /><button className="button" type="button">بحث</button></div>
       <div className="catalog-filters"><label>القسم<select><option>كل الأقسام</option></select></label><label className="checkbox-label"><input type="checkbox" />المتاح فقط</label></div></form>
-    <div id="products" className="catalog-results" data-view="grid"><div className="product-grid"><ProductCard item={product} /><ProductCard item={{ ...product, unit_id: "30000000-0000-4000-8000-000000000004", available: false }} /></div></div>
+    <div id="products"><CatalogView featured={<ProductCard item={product}/>}><ProductCard item={{ ...product, unit_id: "30000000-0000-4000-8000-000000000004", price_piastres:12000, available: false }} /></CatalogView></div>
     <StateSamples /><p className="catalog-disclaimer">الأسعار والتوافر يُراجعان قبل إرسال الطلب.</p>
-  </main><footer className="site-footer"><div className="container footer-inner"><Brand /><p>شريك محلك في الجملة.<span>الإسكندرية، مصر</span></p></div></footer><MobileStoreNavigation /></div>;
+  </main><StoreFooter/><MobileStoreNavigation /></div>;
 }
 const surface = new URL(location.href).searchParams.get("surface");
 createRoot(document.getElementById("fixture-root")!).render(<CartProvider>{surface === "admin" ? <AdminFixture /> : surface === "account" ?
