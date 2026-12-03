@@ -31,7 +31,7 @@ test("shows genuine offers and supports hover, wholesale quantities, a persisten
   await expect(card.getByRole("button",{name:"تقليل كمية منتج اختبار عرض حقيقي كرتونة",exact:true})).toBeDisabled();
   if(!isMobile){
    await page.getByRole("heading",{name:"عروض تستاهل مكان على رفك"}).hover();
-   await expect(card.locator(".cart-action")).toHaveCSS("opacity","0");
+   await expect(card.locator(".cart-action")).toHaveCSS("opacity","1");
    const before=await card.boundingBox();await card.hover();
    await expect(card.locator(".cart-action")).toHaveCSS("opacity","1");
    expect((await card.boundingBox())!.height).toBe(before!.height);

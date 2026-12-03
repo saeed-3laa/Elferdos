@@ -5,6 +5,7 @@ import "@fontsource/ibm-plex-sans-arabic/600.css";
 import "@fontsource/ibm-plex-sans-arabic/700.css";
 import "./globals.css";
 import "./design-system.css";
+import "./storefront-redesign.css";
 import {CartProvider} from "@/components/cart-provider";
 
 export const dynamic = "force-dynamic";
