@@ -41,9 +41,13 @@ function componentBundle() {
 
 export async function openOffersFixture(page: Page, surface: "store" | "pricing") {
   const code = await componentBundle();
-  await page.goto("/");
-  await page.locator("main h1").waitFor();
-  const styles = await page.locator('link[rel="stylesheet"]').evaluateAll(elements => elements.map(element => element.outerHTML).join(""));
+  // Only the stylesheet links are needed. A streamed Next.js document may
+  // temporarily contain hidden and visible copies of its heading.
+  const home = await page.request.get("/");
+  if (!home.ok()) throw new Error(`Offer fixture stylesheet source returned HTTP ${home.status()}`);
+  const styles = ((await home.text()).match(/<link\b[^>]*>/g) ?? [])
+    .filter(link => /\srel="stylesheet"/.test(link)).join("");
+  if (!styles) throw new Error("Offer fixture stylesheet source contained no stylesheet links");
   await page.route("**/__frontend-fixture.js", route => route.fulfill({ contentType: "application/javascript; charset=utf-8", body: code }));
   await page.route("**/__frontend-fixture?*", route => route.fulfill({
     contentType: "text/html; charset=utf-8",
