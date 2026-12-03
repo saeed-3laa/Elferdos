@@ -1,5 +1,10 @@
 import {test, expect} from "@playwright/test";
-import {openFrontendFixture} from "../helpers/frontend-fixture";
+import {openFrontendFixture, prepareFrontendFixture} from "../helpers/frontend-fixture";
+
+test.beforeAll(async ({request}, info) => {
+  info.setTimeout(120_000);
+  await prepareFrontendFixture(request);
+});
 
 for (const width of [320, 390, 768, 1440]) {
   test(`commerce layout and purchase controls remain usable at ${width}px`, async ({page}, info) => {
@@ -14,12 +19,13 @@ for (const width of [320, 390, 768, 1440]) {
     const category = page.locator(".category-card").first();
     await expect(category).toHaveAttribute("href", /category=50000000-0000-4000-8000-000000000001#products/);
     await expect(category).toHaveAttribute("aria-current", "true");
-    await expect(page.locator(".brand-packshot")).toHaveCount(8);
-    for (const img of await page.locator(".brand-packshot img, .category-image img").all()) {
+    await expect(page.getByRole("img", {name: /^رصّة جملة:/})).toBeVisible();
+    for (const img of await page.locator(".wholesale-stack img, .category-image img").all()) {
       await img.scrollIntoViewIfNeeded();
       await expect.poll(() => img.evaluate((element: HTMLImageElement) => element.complete && element.naturalWidth > 0)).toBe(true);
     }
-    await expect(page.locator('.brand-packshot img[alt="كوكاكولا"]')).toHaveAttribute("src", "/images/brands/coca-cola-cutout.webp");
+    await expect(page.locator('.crate-bottle[src*="coca-cola-bottle-cutout.webp"]').first()).toBeVisible();
+    await expect(page.locator('.crate-bottle[src*="pepsi-bottle-cutout.webp"]').first()).toBeVisible();
     await expect(page.locator('.brand-packshot img[alt="سكر الفنار"]')).toHaveAttribute("src", "/images/brands/alfanar-sugar-cutout.webp");
     await expect(page.locator('img[src*="/images/commerce/"]')).toHaveCount(0);
     const offer = page.locator(".product-on-offer");
