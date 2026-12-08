@@ -2,6 +2,12 @@ import type { NextConfig } from "next";
 
 const nextConfig: NextConfig = {
   poweredByHeader: false,
+  turbopack: {
+    // unzipper >=0.12.4 optionally requires @aws-sdk/client-s3 for its S3
+    // entry point, which this app never uses. Point it at a stub so the
+    // bundler does not fail resolving the optional dependency.
+    resolveAlias: { "@aws-sdk/client-s3": "./src/server/excel/aws-s3-stub.ts" },
+  },
   outputFileTracingIncludes:{"/invoices/*/pdf":["./src/server/pdf/fonts/Amiri-Regular.ttf","./public/branding/ferdous-logo.png"]},
   experimental: { serverActions: { bodySizeLimit: "6mb" } },
   async headers() {

@@ -49,7 +49,7 @@ function AdminFixture() {
 }
 function StoreFixture() {
   return <div className="storefront"><StoreHeader home /><main id="main" className="container store-main">
-    <StoreHero/>
+    <StoreHero categories={["مشروبات غازية", "مشروبات ساخنة", "منظفات"]}/>
     <CategoryCards categories={[{id: category.id, name: "مشروبات غازية"}, {id: "hot-drinks", name: "مشروبات ساخنة"}, {id: "sugar", name: "سكر"}, {id: "cleaning", name: "منظفات"}, {id: "juice", name: "عصائر وألبان"}]} selected={category.id} href={id => `/?category=${id}#products`}/>
     <aside className="offers-banner"><div><h2>العروض</h2><p>سعر واضح قبل وبعد الخصم.</p></div></aside>
     <div className="category-chips"><a className="is-selected" href="#products">كل الأقسام</a><a href="#products">قسم تجريبي</a></div>

@@ -24,7 +24,7 @@ export function ProductCard({ item }: { item: CatalogItem }) {
     <small>السعر للـ{item.unit_name}. السعر الخاص يُراجع في السلة؛ الخصومات لا تُجمع.</small>
     {item.description&&<details><summary>وصف المنتج</summary><p>{item.description}</p></details>}
     </div>
-    <AddToCart id={item.unit_id} name={item.name} unit={item.unit_name} minimum={item.minimum_quantity} available={item.available}/>
+    <AddToCart id={item.unit_id} name={item.name} unit={item.unit_name} minimum={item.minimum_quantity} available={item.available} price={item.price_piastres}/>
     </div>
   </article>;
 }

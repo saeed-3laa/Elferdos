@@ -6,7 +6,7 @@ import {ReadNotification} from "@/components/read-notification";
 import type {AmendmentQuote} from "@/domain/orders";
 type Notification={id:number;title:string;message:string;order_id:string;read_at:string|null;created_at:string;order_amendments:{changes:AmendmentQuote["changes"];before_total:number;after_total:number;after_fee:number}|null};
 export default async function Page({searchParams}:{searchParams:Promise<{after?:string}>}){
- const {client,user}=await requireCustomer();const params=await searchParams;const after=/^\d{1,15}$/.test(params.after??"")?params.after:null;
+ const {client,user}=await requireCustomer("/account/notifications");const params=await searchParams;const after=/^\d{1,15}$/.test(params.after??"")?params.after:null;
  let query=client.from("customer_notifications").select("id,title,message,order_id,read_at,created_at,order_amendments(changes,before_total:before_data->total,after_total:after_data->total,after_fee:after_data->delivery_fee)").eq("customer_id",user.id).order("id",{ascending:false}).limit(25);
  if(after)query=query.lt("id",after);const result=await query;if(result.error)throw new Error("NOTIFICATIONS_UNAVAILABLE");
  const rows=(result.data as unknown as Notification[]).slice(0,24);

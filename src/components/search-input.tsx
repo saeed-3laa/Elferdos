@@ -48,7 +48,8 @@ export function SearchInput({ scope, id, defaultValue = "", placeholder, maxLeng
     const href = scope === "products" ? `/admin/products/${item.id}`
       : scope === "customers" ? `/admin/customers/${item.id}`
       : scope === "orders" ? `/admin/orders/${item.id}`
-      : `${scope === "pricing" ? "/admin/pricing" : "/"}?${params}`;
+      : scope === "pricing" ? `/admin/pricing?${params}`
+      : `/?${params}#products`;
     router.push(href);
   }
   const expanded = open && !!value.trim();

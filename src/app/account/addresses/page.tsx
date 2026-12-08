@@ -7,7 +7,7 @@ import { redirect } from "next/navigation";
 
 export default async function AddressesPage() {
   if (!getSupabaseConfig()) redirect("/login");
-  const { client, profile } = await requireCustomer();
+  const { client, profile } = await requireCustomer("/account/addresses");
   const [addressesResult, zonesResult] = await Promise.all([
     client.from("customer_addresses").select("id,zone_id,address,notes,is_default").order("created_at").order("id").limit(25),
     client.from("delivery_zones").select("id,name").eq("active", true).order("name").limit(500),
