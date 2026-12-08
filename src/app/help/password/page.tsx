@@ -1,12 +1,10 @@
 import Link from "next/link";
 import { AccountShell } from "@/components/account-shell";
-
-const warehousePhone = "01226858272";
+import { storeSupportPhoneFromEnv } from "@/domain/store-contact";
 
 export default async function PasswordHelp({searchParams}:{searchParams:Promise<{account?:string}>}) {
   const staff=(await searchParams).account==="staff";
-  const configuredPhone=process.env.STORE_SUPPORT_PHONE?.trim()??"";
-  const phone=/^\+?[0-9]{7,15}$/.test(configuredPhone)?configuredPhone:warehousePhone;
+  const phone=storeSupportPhoneFromEnv();
   return <AccountShell title="استرجاع كلمة المرور">
     <section className="form-panel auth-panel">
       <p>{staff?"تواصل مع مالك حساب الإدارة للتحقق من هويتك واسترجاع حساب الموظف.":"تواصل مع إدارة مخزن الفردوس للتحقق من هويتك وبيانات المحل قبل استرجاع حسابك."}</p>

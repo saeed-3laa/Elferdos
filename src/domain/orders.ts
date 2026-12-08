@@ -1,5 +1,5 @@
 import {z} from "zod";
-export const cartSchema=z.array(z.object({unit_id:z.uuid(),quantity:z.number().int().min(1).max(100000),name:z.string().max(200).optional(),unit_name:z.string().max(80).optional(),minimum_quantity:z.number().int().min(1).max(100000).optional()})).max(100);
+export const cartSchema=z.array(z.object({unit_id:z.uuid(),quantity:z.number().int().min(1).max(100000),name:z.string().max(200).optional(),unit_name:z.string().max(80).optional(),minimum_quantity:z.number().int().min(1).max(100000).optional(),price_piastres:z.number().int().nonnegative().optional()})).max(100);
 export type CartItem=z.infer<typeof cartSchema>[number];
 export const quoteSchema=z.object({lines:z.array(z.object({unit_id:z.uuid(),product_id:z.uuid(),name:z.string(),sku:z.string(),category_name:z.string(),unit_name:z.string(),pieces_per_unit:z.number(),quantity:z.number(),base_price:z.number(),unit_price:z.number(),line_total:z.number(),rule_id:z.string().nullable(),price_label:z.string()})),base_total:z.number(),subtotal:z.number(),delivery_fee:z.number(),total:z.number(),address:z.object({id:z.uuid(),address:z.string(),notes:z.string(),zone:z.string(),zone_id:z.uuid(),fee:z.number()})});
 export type OrderQuote=z.infer<typeof quoteSchema>;

@@ -19,14 +19,24 @@ for (const width of [320, 390, 768, 1440]) {
     const category = page.locator(".category-card").first();
     await expect(category).toHaveAttribute("href", /category=50000000-0000-4000-8000-000000000001#products/);
     await expect(category).toHaveAttribute("aria-current", "true");
-    await expect(page.getByRole("img", {name: /^رصّة جملة:/})).toBeVisible();
-    for (const img of await page.locator(".wholesale-stack img, .category-image img").all()) {
+    for (const img of await page.locator(".category-image img").all()) {
       await img.scrollIntoViewIfNeeded();
       await expect.poll(() => img.evaluate((element: HTMLImageElement) => element.complete && element.naturalWidth > 0)).toBe(true);
     }
-    await expect(page.locator('.crate-bottle[src*="coca-cola-bottle-cutout.webp"]').first()).toBeVisible();
-    await expect(page.locator('.crate-bottle[src*="pepsi-bottle-cutout.webp"]').first()).toBeVisible();
-    await expect(page.locator('.brand-packshot img[alt="سكر الفنار"]')).toHaveAttribute("src", "/images/brands/alfanar-sugar-cutout.webp");
+    // Hero hooks a shop owner in one glance: wholesale in Alexandria,
+    // free delivery, cash/InstaPay, and the real range — crisp SVG
+    // illustration, no stretched photographic packshots (the brand cutouts
+    // are too small, some under 200px, and go pixelated in a collage).
+    await expect(page.locator(".hero-art img")).toHaveCount(0);
+    await expect(page.locator(".wholesale-illustration")).toBeVisible();
+    await expect(page.locator(".intro h1")).toHaveText("جملة لمحلك، لحد بابك.");
+    await expect(page.locator(".intro-copy")).toContainText("توصيل مجاني");
+    await expect(page.locator(".intro-copy")).toContainText("كاش أو إنستا باي");
+    await expect(page.getByRole("link", {name: "اطلب واتساب"})).toHaveAttribute("href", "https://wa.me/201226858272");
+    await expect(page.locator(".benefits-row")).toContainText("تشكيلة كاملة لمحلك");
+    await expect(page.locator(".benefits-row")).toContainText("منظفات ومشروبات وبقالة");
+    await expect(page.locator(".hero-brand-chips")).toContainText("مشروبات غازية");
+    await expect(page.locator(".hero-brand-chips")).toContainText("منظفات");
     await expect(page.locator('img[src*="/images/commerce/"]')).toHaveCount(0);
     const offer = page.locator(".product-on-offer");
     const add = offer.getByRole("button", {name: "إضافة للسلة", exact: true});

@@ -22,8 +22,8 @@ export function CategoryCards({categories, selected, href}: {
   if (!categories.length) return null;
   return <section className="category-section" aria-labelledby="categories-title">
     <div className="section-heading"><div><h2 id="categories-title">كل قسم، يكمل رفوفك</h2><p>وصل لاحتياجات محلك بسهولة</p></div><a className="text-link" href="#products">كل المنتجات <Icon name="arrow"/></a></div>
-    <div className="category-cards">{categories.slice(0, 6).map(category => <Link className={`category-card ${selected === category.id ? "is-selected" : ""}`} key={category.id} href={href(category.id)} aria-current={selected === category.id ? "true" : undefined}>
-      <div className="category-image category-packshots">{categoryImages(category.name).length ? categoryImages(category.name).map(id => <Image key={id} src={brandPackshotSrc(id)} alt="" width={brandPackshots[id].width} height={brandPackshots[id].height} sizes="(max-width: 650px) 70px, 110px"/>) : <Icon name="box"/>}</div>
+    <div className="category-cards">{categories.slice(0, 6).map((category, index) => <Link className={`category-card ${selected === category.id ? "is-selected" : ""}`} key={category.id} href={href(category.id)} aria-current={selected === category.id ? "true" : undefined}>
+      <div className="category-image category-packshots">{categoryImages(category.name).length ? categoryImages(category.name).map((id, imageIndex) => <Image key={id} src={brandPackshotSrc(id)} alt="" width={brandPackshots[id].width} height={brandPackshots[id].height} sizes="(max-width: 650px) 70px, 110px" priority={index === 0 && imageIndex === 0}/>) : <Icon name="box"/>}</div>
       <span>{category.name}<Icon name="arrow"/></span>
     </Link>)}</div>
   </section>;

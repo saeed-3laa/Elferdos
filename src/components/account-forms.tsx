@@ -34,13 +34,13 @@ function ProfileFields({ value, errors }: { value?: ProfileValues; errors:Return
   </>;
 }
 
-export function AuthForm({ mode, checkout=false }: { mode: "login" | "register"; checkout?:boolean }) {
+export function AuthForm({ mode, next }: { mode: "login" | "register"; next?: string }) {
   const register = mode === "register";
   const [state, action, pending] = useActionState(register ? registerAction : loginAction, {});
   const errors=useFieldErrors(state);
   return <form ref={errors.ref} className="account-form" action={action}>
     <FormMessage state={state} />
-    {checkout && <input type="hidden" name="next" value="cart"/>}
+    {next && <input type="hidden" name="next" value={next}/>}
     {register && <ProfileFields errors={errors} />}
     <label>رقم الموبايل<input name="phone" type="tel" inputMode="tel" autoComplete="tel" dir="ltr" required maxLength={32} placeholder="01012345678" {...errors.field("phone")}/>{errors.message("phone")}</label>
     <label>كلمة المرور<input name="password" type="password" autoComplete={register ? "new-password" : "current-password"} required minLength={register ? 12 : 1} maxLength={128} dir="auto" {...errors.field("password")}/>{errors.message("password")}</label>

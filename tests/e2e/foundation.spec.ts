@@ -46,7 +46,7 @@ test("Arabic catalogue clearly reports pending configuration", async ({ page }) 
   await expect(brand).toContainText("جملة تسند شغلك");
   expect(await brand.locator("img").evaluate((img:HTMLImageElement)=>img.complete&&img.naturalWidth>0)).toBe(true);
   await expect(page.locator("html")).toHaveAttribute("dir", "rtl");
-  await expect(page.getByRole("heading", { level: 1 })).toHaveText("جملة على قد شغلك.");
+  await expect(page.getByRole("heading", { level: 1 })).toHaveText("جملة لمحلك، لحد بابك.");
   await expect(page.getByRole("status")).toContainText("الكتالوج قيد التجهيز");
   await expect(page.getByRole("status")).toContainText("استقبال الطلبات لم يبدأ بعد");
   await expect(page.getByRole("button", { name: /اطلب|إرسال|تسجيل/ })).toHaveCount(0);
@@ -68,5 +68,5 @@ test("unknown routes have a working return link", async ({ page, baseURL }) => {
   expect(response?.status()).toBe(404);
   await page.getByRole("link", { name: "العودة للمنتجات" }).click();
   await expect(page).toHaveURL(new URL("/",baseURL).href,{timeout:15000});
-  await expect(page.getByRole("heading", { level: 1 })).toHaveText("جملة على قد شغلك.");
+  await expect(page.getByRole("heading", { level: 1 })).toHaveText("جملة لمحلك، لحد بابك.");
 });

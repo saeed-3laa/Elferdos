@@ -6,7 +6,7 @@ import {statusLabels,orderStatusLabel} from "@/domain/orders";
 import {formatDeliveryDate} from "@/domain/delivery";
 import {formatEgp} from "@/domain/money";
 export async function OrderList({admin=false,params}:{admin?:boolean;params:Record<string,string|undefined>}){
- const {client}=admin?await requireStaff("orders.read"):await requireCustomer();const after=/^\d{1,15}$/.test(params.after??"")?Number(params.after):null;const status=(statusLabels[params.status??""]||params.status==="CANCELLED")?params.status!:"";const base=admin?"/admin/orders":"/account/orders";
+ const {client}=admin?await requireStaff("orders.read"):await requireCustomer("/account/orders");const after=/^\d{1,15}$/.test(params.after??"")?Number(params.after):null;const status=(statusLabels[params.status??""]||params.status==="CANCELLED")?params.status!:"";const base=admin?"/admin/orders":"/account/orders";
  const from=/^\d{4}-\d{2}-\d{2}$/.test(params.from??"")?params.from:null;const to=/^\d{4}-\d{2}-\d{2}$/.test(params.to??"")?params.to:null;
  let query=client.from("orders").select("id,number,status,total,created_at,customer_snapshot,delivery_date").order("number",{ascending:false}).limit(25);if(after)query=query.lt("number",after);if(status)query=query.eq("status",status);
  const {data,error}=admin?await client.rpc("admin_orders",{p_after:after,p_status:status,p_search:(params.q??"").slice(0,160),p_from:from,p_to:to}):await query;

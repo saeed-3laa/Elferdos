@@ -3,6 +3,7 @@
 import { redirect } from "next/navigation";
 import { revalidatePath } from "next/cache";
 import { loginSchema, profileSchema, registrationSchema, validationState, type FormState } from "@/domain/accounts";
+import { resolveLoginDestination } from "@/domain/login-redirect";
 import { allowAuthAttempt } from "@/server/auth/rate-limit";
 import { createSessionClient } from "@/server/supabase/session";
 import { z } from "zod";
@@ -15,7 +16,7 @@ function values(form: FormData) {
 export async function loginAction(_state: FormState, form: FormData): Promise<FormState> {
   const parsed = loginSchema.safeParse(values(form));
   if (!parsed.success) return validationState(parsed.error.issues, "راجع بيانات الدخول");
-  let destination=form.get("next")==="cart"?"/cart":"/account";
+  let destination: string = resolveLoginDestination(form.get("next"));
   try {
     if (!await allowAuthAttempt("login", parsed.data.phone)) return { error: "محاولات كثيرة لهذا الرقم. حاول بعد ربع ساعة." };
     const client = await createSessionClient(true);
@@ -63,7 +64,7 @@ export async function registerAction(_state: FormState, form: FormData): Promise
       return { error: "تعذّر تحميل بيانات الحساب. تواصل مع إدارة المخزن قبل إعادة المحاولة." };
     }
   } catch { return { error: "خدمة التسجيل غير متاحة حاليًا. حاول بعد قليل." }; }
-  redirect(form.get("next")==="cart"?"/cart":"/account");
+  redirect(resolveLoginDestination(form.get("next")));
 }
 
 export async function logoutAction() {

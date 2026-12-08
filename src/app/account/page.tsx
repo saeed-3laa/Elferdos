@@ -9,7 +9,7 @@ import { staffAccessSchema } from "@/domain/admin";
 
 export default async function AccountPage({ searchParams }: { searchParams: Promise<{ notice?: string }> }) {
   if (!getSupabaseConfig()) redirect("/login");
-  const { profile, client } = await requireAccount();
+  const { profile, client } = await requireAccount("/account");
   if(profile.account_kind==="STAFF")redirect("/admin/profile");
   const staff = staffAccessSchema.safeParse((await client.rpc("get_staff_access")).data);
   const { notice } = await searchParams;
