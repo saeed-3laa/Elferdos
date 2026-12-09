@@ -7,10 +7,10 @@ import {brandPackshots, brandPackshotSrc, type BrandPackshotId} from "@/componen
 function categoryImages(name: string): BrandPackshotId[] {
   if (/ساخن|قهو|كوفي|كوفى|كافيه|بن أحمد|بن احمد/.test(name)) return ["ahmed-el-sheikh"];
   if (/منظف|اوكسي|أوكسي/.test(name)) return ["oxi"];
-  if (/سكر/.test(name)) return ["alfanar-sugar"];
+  if (/سكر|غذائ|بقال/.test(name)) return ["alfanar-sugar"];
   if (/لبن|ألبان|البان|حليب|بخيره|بخيرة/.test(name)) return ["juhayna-milk", "bekhero-milk"];
   if (/عصير|عصائر|جهين/.test(name)) return ["juhayna-juice", "juhayna-milk"];
-  if (/مشروب|غازي|بيبسي|كوكا|كولا/.test(name)) return ["coca-cola", "pepsi"];
+  if (/مشروب|غازي|بيبسي|كوكا|كولا/.test(name)) return ["juhayna-juice", "pepsi"];
   return [];
 }
 

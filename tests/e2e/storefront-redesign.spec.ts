@@ -29,6 +29,12 @@ for (const width of [320, 390, 768, 1440]) {
     // are too small, some under 200px, and go pixelated in a collage).
     await expect(page.locator(".hero-art img")).toHaveCount(0);
     await expect(page.locator(".wholesale-illustration")).toBeVisible();
+    // Navy + yellow identity: the hero background is navy, not the old
+    // light blue, and the brand logo actually loads in header and footer.
+    await expect(page.locator(".intro")).toHaveCSS("background-color", "rgb(23, 54, 93)");
+    for (const logo of await page.locator(".brand-logo").all()) {
+      await expect.poll(() => logo.evaluate((element: HTMLImageElement) => element.complete && element.naturalWidth > 0)).toBe(true);
+    }
     await expect(page.locator(".intro h1")).toHaveText("جملة لمحلك، لحد بابك.");
     await expect(page.locator(".intro-copy")).toContainText("توصيل مجاني");
     await expect(page.locator(".intro-copy")).toContainText("كاش أو إنستا باي");
@@ -39,6 +45,17 @@ for (const width of [320, 390, 768, 1440]) {
     await expect(page.locator(".hero-brand-chips")).toContainText("منظفات");
     await expect(page.locator('img[src*="/images/commerce/"]')).toHaveCount(0);
     const offer = page.locator(".product-on-offer");
+    // Dual prices: the featured card sells by the box and by the carton, and
+    // shows both prices; picking a unit changes the price and the quantity.
+    await expect(offer.locator(".unit-options")).toContainText("سعر الـعلبه");
+    await expect(offer.locator(".unit-options")).toContainText("سعر الـكرتونة");
+    await expect(offer.locator(".unit-options")).toContainText("٧٠٫٠٠");
+    await expect(offer.locator(".product-price .price")).toContainText("١٠٠٫٠٠ ج.م.");
+    await offer.getByRole("radio", { name: /سعر الـعلبه/ }).click();
+    await expect(offer.locator(".product-price .price")).toContainText("٧٠٫٠٠ ج.م.");
+    await expect(offer.locator(".cart-quantity")).toContainText("الكمية (علبه)");
+    await offer.getByRole("radio", { name: /سعر الـكرتونة/ }).click();
+    await expect(offer.locator(".product-price .price")).toContainText("١٠٠٫٠٠ ج.م.");
     const add = offer.getByRole("button", {name: "إضافة للسلة", exact: true});
     await add.scrollIntoViewIfNeeded();
     await expect(offer.locator(".cart-action")).toHaveCSS("opacity", "1");
