@@ -40,7 +40,9 @@ test("shows genuine offers and supports hover, wholesale quantities, a persisten
   await card.getByRole("button",{name:"زيادة كمية منتج اختبار عرض حقيقي كرتونة",exact:true}).click();
   await expect(quantity).toHaveValue("3");
   await card.getByRole("button",{name:"إضافة للسلة",exact:true}).click();
-  const drawer=page.getByRole("dialog",{name:"سلتك",exact:true});await expect(drawer).not.toBeVisible();await expect(card.getByRole("status")).toContainText("تمت الإضافة للسلة");await page.getByRole("button",{name:"السلة",exact:true}).click();await expect(drawer).toBeVisible();
+  const drawer=page.getByRole("dialog",{name:"سلتك",exact:true});
+  // Adding opens the drawer by itself so the buyer sees the final total.
+  await expect(drawer).toBeVisible();await expect(card.getByRole("status")).toContainText("تمت الإضافة للسلة");
   await expect(page.getByRole("button",{name:"إغلاق السلة",exact:true})).toBeFocused();
   await expect(drawer.getByRole("spinbutton")).toHaveValue("3");
   expect(await page.evaluate(()=>document.body.style.overflow)).toBe("hidden");
@@ -48,7 +50,8 @@ test("shows genuine offers and supports hover, wholesale quantities, a persisten
   await expect(drawer.getByRole("spinbutton")).toHaveValue("4");
   await page.screenshot({path:info.outputPath("cart-drawer.png"),fullPage:true});
   await page.keyboard.press("Escape");await expect(drawer).not.toBeVisible();
-  await expect(page.getByRole("button",{name:"السلة",exact:true})).toBeFocused();
+  // Closing the drawer returns focus to the add button that opened it.
+  await expect(card.getByRole("button",{name:"إضافة للسلة",exact:true})).toBeFocused();
   expect(await page.evaluate(()=>document.body.style.overflow)).not.toBe("hidden");
   await page.getByRole("button",{name:"قائمة مختصرة",exact:true}).click();
   await expect(page.locator(".catalog-results").filter({visible:true})).toHaveAttribute("data-view","list");
