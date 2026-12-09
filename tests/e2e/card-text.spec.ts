@@ -37,7 +37,7 @@ test("product cards state each fact once and never repeat the price disclaimer",
 test("the discount rule lives once in the cart drawer, not on cards", async ({page}) => {
   await openFrontendFixture(page, "store");
   await page.locator(".product-on-offer").getByRole("button", {name: "إضافة للسلة", exact: true}).click();
-  await page.getByRole("button", {name: "السلة", exact: true}).click();
+  // Adding opens the drawer by itself — no header "السلة" click needed.
   const drawer = page.getByRole("dialog", {name: "سلتك", exact: true});
   await expect(drawer).toBeVisible();
   await expect(drawer.locator(".drawer-note")).toHaveText("السعر الخاص يُراجع قبل تأكيد الطلب، والخصومات لا تُجمع.");
