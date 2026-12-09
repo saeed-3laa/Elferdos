@@ -198,7 +198,7 @@ body { background: var(--color-background); color: var(--color-text); font-famil
 .wholesale-note { margin-block: 24px 32px; }
 .wholesale-note > .icon { color: var(--color-blue); }
 .site-footer { background: var(--color-navy); color: var(--color-white); padding-block: 36px 18px; }
-.footer-inner { display: grid; grid-template-columns: 1.2fr 1fr 1fr 1fr 1.2fr; align-items: start; gap: 32px; }
+.footer-inner { display: grid; grid-template-columns: 1.2fr 1fr 1fr 1fr 1fr 1.2fr; align-items: start; gap: 32px; }
 .footer-brand .brand { background: var(--color-white); border-radius: var(--radius-control); padding: 12px; width: fit-content; }
 /* Footer brand stacks mark above name: the first footer grid column is too
    narrow for the horizontal lockup (the nowrap name overflowed the white box
