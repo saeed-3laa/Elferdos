@@ -22,6 +22,12 @@ for (const { path, title, heading } of pages) {
   });
 }
 
+test("delivery page states the pre-login total is the final public price", async ({ page }) => {
+  await page.goto("/delivery");
+  await expect(page.getByText("الإجمالي النهائي بالسعر العام")).toBeVisible();
+  await expect(page.locator("main")).not.toContainText("تقدير");
+});
+
 test("policy pages do not reuse the homepage title", async ({ request }) => {
   const home = await request.get("/");
   expect(home.ok()).toBe(true);
