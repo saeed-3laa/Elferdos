@@ -16,8 +16,8 @@ import {requireCredentialAssurance} from "@/server/auth/credential-assurance";
 
 export async function createStaff(_state:FormState,form:FormData):Promise<FormState>{
  const {user}=await requireStaff("staff.manage");
- const parsed=z.object({email:z.string().trim().toLowerCase().max(254).pipe(z.email()),phone:z.union([z.literal(""),egyptianPhoneSchema]).default(""),password:z.string().min(12).max(128),full_name:z.string().trim().max(160),role:z.enum(["VIEWER","ORDER_STAFF","MANAGER","OWNER"])}).safeParse(Object.fromEntries(form));
- if(!parsed.success)return {error:"راجع البريد والدور وكلمة المرور (١٢ حرفًا على الأقل)."};
+ const parsed=z.object({email:z.string().trim().toLowerCase().max(254).pipe(z.email()),phone:z.union([z.literal(""),egyptianPhoneSchema]).default(""),password:z.string().min(8).max(128),full_name:z.string().trim().max(160),role:z.enum(["VIEWER","ORDER_STAFF","MANAGER","OWNER"])}).safeParse(Object.fromEntries(form));
+ if(!parsed.success)return {error:"راجع البريد والدور وكلمة المرور (٨ أحرف على الأقل)."};
  const d=parsed.data;const name=d.full_name||"موظف إدارة";if(name.length<3)return {error:"اسم الموظف لا يقل عن ٣ حروف."};
  try{
   const admin=createAdminClient();const limited=await admin.rpc("consume_auth_limit",{p_bucket:createHash("sha256").update(`staff-create:${user.id}`).digest("hex"),p_max:20,p_window_seconds:3600});if(limited.error||!limited.data)return {error:"تعذّر إنشاء المزيد من الحسابات الآن. حاول لاحقًا."};
@@ -43,7 +43,7 @@ export async function changeOwnCredentials(_state:FormState,form:FormData):Promi
  const parsed=z.object({current_password:z.string().min(1).max(128),password:z.string().max(128),confirm_password:z.string().max(128),phone:z.string().trim().max(30)}).safeParse({current_password:form.get("current_password"),password:form.get("password")??"",confirm_password:form.get("confirm_password")??"",phone:form.get("phone")??""});
  if(!parsed.success)return {error:"اكتب كلمة المرور الحالية وراجع البيانات."};const d=parsed.data;
  if(!d.password&&!d.phone)return {error:"اكتب كلمة مرور جديدة أو رقم موبايل جديد."};
- if(d.password&&(d.password.length<12||d.password!==d.confirm_password||d.password===d.current_password))return {error:"كلمة المرور الجديدة مختلفة عن الحالية، ومن ١٢ حرفًا على الأقل، والتأكيد مطابق."};
+ if(d.password&&(d.password.length<8||d.password!==d.confirm_password||d.password===d.current_password))return {error:"كلمة المرور الجديدة مختلفة عن الحالية، ومن ٨ أحرف على الأقل، والتأكيد مطابق."};
  const session=await createSessionClient(true);const access=await session.rpc("get_staff_access");
  if(d.phone&&access.data?.role!=="OWNER")return {error:"تغيير رقم الموبايل يتم بواسطة المالك."};
  const phone=d.phone?egyptianPhoneSchema.safeParse(d.phone):null;if(phone&&!phone.success)return {error:"رقم الموبايل غير صحيح."};

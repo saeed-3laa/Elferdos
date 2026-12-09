@@ -43,8 +43,8 @@ export function AuthForm({ mode, next }: { mode: "login" | "register"; next?: st
     {next && <input type="hidden" name="next" value={next}/>}
     {register && <ProfileFields errors={errors} />}
     <label>رقم الموبايل<input name="phone" type="tel" inputMode="tel" autoComplete="tel" dir="ltr" required maxLength={32} placeholder="01012345678" {...errors.field("phone")}/>{errors.message("phone")}</label>
-    <label>كلمة المرور<input name="password" type="password" autoComplete={register ? "new-password" : "current-password"} required minLength={register ? 12 : 1} maxLength={128} dir="auto" {...errors.field("password")}/>{errors.message("password")}</label>
-    {register && <><p className="field-hint">استخدم كلمة مرور لا تقل عن ١٢ حرفًا. لا تشاركها مع أي شخص.</p><label>تأكيد كلمة المرور<input name="confirm_password" type="password" autoComplete="new-password" required minLength={12} maxLength={128} {...errors.field("confirm_password")}/>{errors.message("confirm_password")}</label></>}
+    <label>كلمة المرور<input name="password" type="password" autoComplete={register ? "new-password" : "current-password"} required minLength={register ? 8 : 1} maxLength={128} dir="auto" {...errors.field("password")}/>{errors.message("password")}</label>
+    {register && <><p className="field-hint">استخدم كلمة مرور لا تقل عن ٨ أحرف. لا تشاركها مع أي شخص.</p><label>تأكيد كلمة المرور<input name="confirm_password" type="password" autoComplete="new-password" required minLength={8} maxLength={128} {...errors.field("confirm_password")}/>{errors.message("confirm_password")}</label></>}
     <button type="submit" className="button" disabled={pending}>{pending ? "جارٍ التحقق…" : register ? "إنشاء الحساب" : "تسجيل الدخول"}</button>
   </form>;
 }
