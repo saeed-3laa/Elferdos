@@ -5,7 +5,7 @@ import {QuantityStepper} from "@/components/quantity-stepper";
 import {Icon} from "@/components/icon";
 export function AddToCart({id,name,unit,minimum,available,price}:{id:string;name:string;unit:string;minimum:number;available:boolean;price:number}) {
  const {items,ready,setItems}=useCart();const [quantity,setQuantity]=useState(minimum);const [message,setMessage]=useState("");
- return <div className="cart-add"><div className="cart-quantity"><span>الكمية ({unit})</span><QuantityStepper label={`كمية ${name} ${unit}`} value={quantity} minimum={minimum} disabled={!available} onChange={next=>{setQuantity(next);setMessage("");}}/></div>
+ return <div className="cart-add"><div className="cart-quantity"><span>الكمية</span><QuantityStepper label={`كمية ${name} ${unit}`} value={quantity} minimum={minimum} disabled={!available} onChange={next=>{setQuantity(next);setMessage("");}}/></div>
  <div className="cart-action"><button type="button" className="button" disabled={!ready||!available||!Number.isInteger(quantity)||quantity<minimum||quantity>100000} onClick={()=>{
   const old=items.find(item=>item.unit_id===id);
   if(!old&&items.length>=100){setMessage("السلة بتشيل حتى ١٠٠ صنف. راجعها قبل إضافة صنف جديد.");return;}

@@ -53,19 +53,25 @@ for (const width of [320, 390, 768, 1440]) {
     const offer = page.locator(".product-on-offer");
     // Dual prices: the featured card sells by the box and by the carton, and
     // shows both prices; picking a unit changes the price and the quantity.
-    await expect(offer.locator(".unit-options")).toContainText("سعر الـعلبه");
-    await expect(offer.locator(".unit-options")).toContainText("سعر الـكرتونة");
+    // Each unit is named once per picker row — no "سعر الـ…" prefix.
+    await expect(offer.locator(".unit-options")).toContainText("علبة");
+    await expect(offer.locator(".unit-options")).toContainText("كرتونة");
+    await expect(offer.locator(".unit-options")).not.toContainText("سعر الـ");
     await expect(offer.locator(".unit-options")).toContainText("٧٠٫٠٠");
     await expect(offer.locator(".product-price .price")).toContainText("١٠٠٫٠٠ ج.م.");
-    await offer.getByRole("radio", { name: /سعر الـعلبه/ }).click();
+    await offer.getByRole("radio", { name: /علبة ١٢ قطعة/ }).click();
     await expect(offer.locator(".product-price .price")).toContainText("٧٠٫٠٠ ج.م.");
-    await expect(offer.locator(".cart-quantity")).toContainText("الكمية (علبه)");
-    await offer.getByRole("radio", { name: /سعر الـكرتونة/ }).click();
+    await expect(offer.locator(".cart-quantity")).toContainText("الكمية");
+    await expect(offer.locator(".cart-quantity")).not.toContainText("الكمية (");
+    await offer.getByRole("radio", { name: /كرتونة ٢ علبة/ }).click();
     await expect(offer.locator(".product-price .price")).toContainText("١٠٠٫٠٠ ج.م.");
     // A carton reads as the boxes inside it, never as hundreds of pieces.
+    // The description states the contents and the minimum once, without
+    // restating the unit name (the badge above already names it).
     await expect(offer.locator(".unit-options")).toContainText("٢ علبة");
     await expect(offer.locator(".unit-options")).not.toContainText("٢٤ قطعة");
-    await expect(offer.locator(".unit-description")).toContainText("كرتونة · ٢ علبة");
+    await expect(offer.locator(".unit-description")).toContainText("٢ علبة · أقل كمية: ١");
+    await expect(offer.locator(".unit-description")).not.toContainText("كرتونة ·");
     // The add-to-cart button stays inside the card background.
     const cardBox = await offer.boundingBox();
     const buttonBox = await offer.locator(".cart-action .button").boundingBox();

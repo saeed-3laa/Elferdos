@@ -67,13 +67,17 @@ export function unitContents(unit: CatalogItem, units: CatalogItem[]): { count: 
   return { count: unit.pieces_per_unit, innerUnitName: null };
 }
 
-// The card writes the inner pack with a ة ("24 علبة"، "12 بالتة") while the
-// stored unit names use the Egyptian ه spelling ("علبه"، "بالت").
-const innerUnitDisplayNames: Record<string, string> = { "علبه": "علبة", "بالت": "بالتة" };
+// Stored unit names use the Egyptian ه spelling while the storefront writes
+// them with ة. This map is the one place that spelling is normalized, so
+// cards, the cart drawer and checkout all show the same display name.
+const unitDisplayNames: Record<string, string> = { "علبه": "علبة", "بالت": "بالتة" };
+
+export function displayUnitName(name: string): string {
+  return unitDisplayNames[name] ?? name;
+}
 
 export function formatUnitContents(unit: CatalogItem, units: CatalogItem[], format: (value: number) => string): string {
   const contents = unitContents(unit, units);
   if (!contents.innerUnitName) return `${format(contents.count)} قطعة`;
-  const displayName = innerUnitDisplayNames[contents.innerUnitName] ?? contents.innerUnitName;
-  return `${format(contents.count)} ${displayName}`;
+  return `${format(contents.count)} ${displayUnitName(contents.innerUnitName)}`;
 }
