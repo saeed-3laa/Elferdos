@@ -1,3 +1,4 @@
+import type { Metadata } from "next";
 import Link from "next/link";
 import { SearchInput } from "@/components/search-input";
 import { StatusPanel } from "@/components/status-panel";
@@ -12,6 +13,9 @@ import {StoreFooter} from "@/components/store-footer";
 import {Icon} from "@/components/icon";
 import {CategoryCards} from "@/components/category-cards";
 import {StoreHero} from "@/components/store-hero";
+import { PAGE_SEO } from "@/domain/seo";
+
+export const metadata: Metadata = PAGE_SEO["/"];
 
 export const dynamic = "force-dynamic";
 

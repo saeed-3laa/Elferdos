@@ -2,14 +2,18 @@ import { createServerClient } from "@supabase/ssr";
 import { NextResponse, type NextRequest } from "next/server";
 import { getSupabaseConfig } from "@/server/config";
 import { contentSecurityPolicy } from "@/domain/security-headers";
+import { isStagingHost } from "@/domain/seo";
 
 export async function proxy(request: NextRequest) {
  const config=getSupabaseConfig();
  const nonce=Buffer.from(crypto.randomUUID()).toString("base64");
  const policy=contentSecurityPolicy({nonce,supabaseUrl:config?.url,development:process.env.NODE_ENV!=="production",https:request.nextUrl.protocol==="https:"});
+ // Staging (DuckDNS/local) must never be indexed: the header is gated on
+ // the request host, so a future production domain is not noindexed.
+ const staging=isStagingHost(request.headers.get("host"));
  function next(){
   const headers=new Headers(request.headers);headers.set("x-nonce",nonce);headers.set("Content-Security-Policy",policy);
-  const response=NextResponse.next({request:{headers}});response.headers.set("Content-Security-Policy",policy);response.headers.set("Cache-Control","private, no-store");return response;
+  const response=NextResponse.next({request:{headers}});response.headers.set("Content-Security-Policy",policy);response.headers.set("Cache-Control","private, no-store");if(staging)response.headers.set("X-Robots-Tag","noindex, nofollow");return response;
  }
  let response=next();
  if(!config||!request.cookies.getAll().some(({name})=>name.startsWith("sb-")))return response;

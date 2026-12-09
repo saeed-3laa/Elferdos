@@ -1,3 +1,4 @@
+import type { Metadata } from "next";
 import Link from "next/link";
 import { AccountShell } from "@/components/account-shell";
 import { ProfileForm } from "@/components/account-forms";
@@ -6,6 +7,9 @@ import { logoutAction } from "@/app/auth-actions";
 import { getSupabaseConfig } from "@/server/config";
 import { redirect } from "next/navigation";
 import { staffAccessSchema } from "@/domain/admin";
+import { PAGE_SEO } from "@/domain/seo";
+
+export const metadata: Metadata = PAGE_SEO["/account"];
 
 export default async function AccountPage({ searchParams }: { searchParams: Promise<{ notice?: string }> }) {
   if (!getSupabaseConfig()) redirect("/login");
