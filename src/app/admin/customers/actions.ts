@@ -15,8 +15,8 @@ export async function manageCustomer(_state:FormState,form:FormData):Promise<For
 }
 export async function recoverAccount(_state:FormState,form:FormData):Promise<FormState>{
  const {user}=await requireStaff("staff.manage");const parsed=z.object({target:z.uuid(),reason:z.string().trim().min(5).max(500),password:z.string().max(128),phone:z.string().trim(),verified:z.literal("on")}).safeParse(Object.fromEntries(form));
- if(!parsed.success)return {error:"أكد التحقق من هوية صاحب الحساب، واكتب السبب وكلمة مرور جديدة من ١٢ حرفًا على الأقل."};
- const d=parsed.data;if((d.password&&d.password.length<12)||(!d.password&&!d.phone))return {error:"اكتب كلمة مرور من ١٢ حرفًا على الأقل أو رقم موبايل جديد."};if(d.target===user.id)return {error:"استخدم إجراء منفصل لتغيير بيانات حساب المالك."};
+ if(!parsed.success)return {error:"أكد التحقق من هوية صاحب الحساب، واكتب السبب وكلمة مرور جديدة من ٨ أحرف على الأقل."};
+ const d=parsed.data;if((d.password&&d.password.length<8)||(!d.password&&!d.phone))return {error:"اكتب كلمة مرور من ٨ أحرف على الأقل أو رقم موبايل جديد."};if(d.target===user.id)return {error:"استخدم إجراء منفصل لتغيير بيانات حساب المالك."};
  try{const admin=createAdminClient();const target=await admin.from("profiles").select("id,phone,active,account_kind").eq("id",d.target).single();const staff=await admin.from("staff_assignments").select("role,active").eq("user_id",d.target).maybeSingle();if(target.error||staff.error||!target.data)return {error:"الحساب غير متاح."};
  const limit=await admin.rpc("consume_auth_limit",{p_bucket:createHash("sha256").update(`recovery:${user.id}`).digest("hex"),p_max:10,p_window_seconds:3600});if(limit.error||!limit.data)return {error:"تعذّر تنفيذ المزيد من محاولات الاسترجاع الآن."};
  const phone=d.phone?egyptianPhoneSchema.parse(d.phone):null;if(phone&&phone!==target.data.phone){const duplicate=await admin.from("profiles").select("id").eq("phone",phone).maybeSingle();if(duplicate.error||duplicate.data)return {error:"الرقم الجديد مستخدم بالفعل."};}

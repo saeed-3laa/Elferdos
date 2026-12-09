@@ -22,8 +22,8 @@ const priced = (price: number, quantity: number): CartItem => ({
   price_piastres: price,
 });
 
-describe("cart estimate from public catalogue prices", () => {
-  it("sums public prices and labels nothing as final", () => {
+describe("final public cart total from public catalogue prices", () => {
+  it("sums public prices into the exact final public total", () => {
     const estimate = cartEstimate([
       priced(30000, 2),
       { ...priced(55500, 1), unit_id: "30000000-0000-4000-8000-000000000002" },

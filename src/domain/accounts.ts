@@ -14,7 +14,7 @@ export const loginSchema = z.object({
 });
 export const registrationSchema = profileSchema.extend({
   phone: egyptianPhoneSchema,
-  password: z.string().min(12, "كلمة المرور لا تقل عن ١٢ حرفًا").max(128),
+  password: z.string().min(8, "كلمة المرور لا تقل عن ٨ أحرف").max(128),
   confirm_password: z.string(),
 }).refine((data) => data.password === data.confirm_password, { message: "كلمتا المرور غير متطابقتين", path: ["confirm_password"] });
 export const addressSchema = z.object({
