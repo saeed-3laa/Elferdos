@@ -9,9 +9,12 @@ export const brandPackshots = {
   "juhayna-juice": {name: "عصير جهينة", width: 179, height: 300},
   "ahmed-el-sheikh": {name: "بن أحمد الشيخ", width: 438, height: 600},
   "alfanar-sugar": {name: "سكر الفنار", width: 600, height: 503},
+  // Only a cutout exists for the Lipton tea box; the tile uses it.
+  "lipton-tea-box": {name: "شاي ليبتون", width: 1131, height: 846, cutout: true},
 } as const;
 
 export type BrandPackshotId = keyof typeof brandPackshots;
 export function brandPackshotSrc(id: BrandPackshotId, cutout = false) {
-  return `/images/brands/${id}${cutout ? "-cutout" : ""}.webp`;
+  const entry = brandPackshots[id];
+  return `/images/brands/${id}${cutout || ("cutout" in entry && entry.cutout) ? "-cutout" : ""}.webp`;
 }

@@ -47,3 +47,33 @@ export function groupCatalogItems(items: CatalogItem[]): CatalogGroup[] {
 export function groupHasOffer(group: CatalogGroup): boolean {
   return group.units.some((unit) => unit.price_piastres < unit.base_price_piastres);
 }
+
+// A carton is stocked as its total smallest pieces (288 sachets in a Coffee
+// Mix carton), which is right for inventory math but wrong on a card: a
+// carton must read as the boxes or pallets inside it, never as hundreds of
+// pieces. When the product also sells by a smaller unit, the carton count is
+// derived from it — carton pieces / smaller-unit pieces, labelled with the
+// smaller unit's name ("24 علبة", "12 بالتة"). A unit with no smaller
+// sibling keeps its piece count ("24 قطعة" for a carton of 24 cans).
+export function unitContents(unit: CatalogItem, units: CatalogItem[]): { count: number; innerUnitName: string | null } {
+  // The largest smaller unit is the immediate inner pack: the box inside the
+  // carton, the pallet inside the tea carton — not the smallest piece.
+  const smaller = units
+    .filter((other) => other.unit_id !== unit.unit_id && other.pieces_per_unit < unit.pieces_per_unit)
+    .sort((a, b) => b.pieces_per_unit - a.pieces_per_unit)[0];
+  if (smaller && unit.pieces_per_unit % smaller.pieces_per_unit === 0) {
+    return { count: unit.pieces_per_unit / smaller.pieces_per_unit, innerUnitName: smaller.unit_name };
+  }
+  return { count: unit.pieces_per_unit, innerUnitName: null };
+}
+
+// The card writes the inner pack with a ة ("24 علبة"، "12 بالتة") while the
+// stored unit names use the Egyptian ه spelling ("علبه"، "بالت").
+const innerUnitDisplayNames: Record<string, string> = { "علبه": "علبة", "بالت": "بالتة" };
+
+export function formatUnitContents(unit: CatalogItem, units: CatalogItem[], format: (value: number) => string): string {
+  const contents = unitContents(unit, units);
+  if (!contents.innerUnitName) return `${format(contents.count)} قطعة`;
+  const displayName = innerUnitDisplayNames[contents.innerUnitName] ?? contents.innerUnitName;
+  return `${format(contents.count)} ${displayName}`;
+}

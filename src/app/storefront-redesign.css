@@ -56,7 +56,7 @@ body { background: var(--color-background); color: var(--color-text); font-famil
 .service-contact a { display: inline-flex; align-items: center; gap: 4px; white-space: nowrap; }
 .site-header { background: var(--color-white); box-shadow: none; border-bottom: 1px solid var(--color-border); }
 .store-header .header-inner { gap: var(--space-6); min-height: 100px; flex-wrap: nowrap; padding-block: 14px; }
-.store-header .brand-logo { width: 194px; height: auto; display: block; }
+.store-header .brand-logo { height: 54px; width: auto; display: block; }
 .store-header .brand-slogan { font-size: 10px; }
 .header-search { display: flex; align-items: stretch; flex: 1; max-width: 560px; min-width: 0; position: relative; }
 .header-search input { background: var(--color-background); min-height: 48px; border: 1px solid var(--control-border); border-radius: var(--radius-control); padding-inline-end: 58px; font-size: 13px; }
@@ -155,18 +155,25 @@ body { background: var(--color-background); color: var(--color-text); font-famil
 .product-card small { display: block; font-size: 11px; }
 /* Dual-unit choice: a product sold by the box and by the carton shows both
    prices on the card; the chosen unit drives the price, quantity and cart. */
-.unit-options { display: grid; gap: 8px; margin: 12px 0 4px; border: 0; padding: 0; min-width: 0; }
+.unit-options { display: grid; gap: 6px; margin: 8px 0 2px; border: 0; padding: 0; min-width: 0; }
 .unit-options legend { font-size: 12px; font-weight: 600; color: var(--color-navy); padding: 0; margin-bottom: 2px; }
-.unit-option { display: flex; flex-wrap: wrap; align-items: center; gap: 2px 8px; border: 1px solid var(--color-border); border-radius: var(--radius-control); padding: 8px 12px; font-size: 13px; cursor: pointer; background: var(--color-white); min-width: 0; }
+.unit-option { display: flex; flex-wrap: wrap; align-items: center; gap: 2px 8px; border: 1px solid var(--color-border); border-radius: var(--radius-control); padding: 6px 10px; font-size: 12px; cursor: pointer; background: var(--color-white); min-width: 0; }
 .unit-option.is-selected { border-color: var(--color-navy); background: var(--color-soft-blue); }
-.unit-option input { accent-color: var(--color-navy); flex-shrink: 0; }
+/* Compact price picker: the radio is a small control, not a form input.
+   The global input rules (width 100%, min-height 45px) would otherwise make
+   it a giant circle on its own line, each option ~100px tall. */
+.unit-option input { width: 18px; height: 18px; min-height: 0; margin: 0; flex-shrink: 0; accent-color: var(--color-navy); }
 .unit-option .unit-option-price { margin-inline-start: auto; font-weight: 700; color: var(--color-navy); white-space: nowrap; }
 .unit-option small { color: var(--color-muted); }
 .product-card details { color: var(--color-blue); font-size: 12px; }
 .product-card .previous-price { font-size: 12px; }
 .product-card .offer-saving { display: inline-block; font-size: 12px; color: var(--color-navy); background: #fff3dd; padding: 3px 8px; border-radius: 6px; margin-bottom: 8px; }
 .product-content > .cart-add { border-top: 1px solid var(--color-border); padding-top: 14px; }
-.cart-add .button { background: var(--color-blue); color: var(--color-white); border: 1px solid var(--color-blue); min-height: 44px; border-radius: var(--radius-control); font-size: 13px; }
+/* The button must stay inside the card background: grid and flex items
+   default to min-width auto, so in a narrow phone column the button's
+   intrinsic width (icon + label + padding) could push it past the card. */
+.cart-action { min-width: 0; }
+.cart-add .button { background: var(--color-blue); color: var(--color-white); border: 1px solid var(--color-blue); min-height: 44px; border-radius: var(--radius-control); font-size: 13px; min-width: 0; }
 .cart-add .button:hover { background: var(--color-navy); border-color: var(--color-navy); }
 .product-unavailable .cart-add .button { color: var(--color-muted); background: #edf0f4; border: 1px solid var(--color-border); }
 .quantity-stepper button { color: var(--color-blue); }
@@ -193,6 +200,7 @@ body { background: var(--color-background); color: var(--color-text); font-famil
 .site-footer { background: var(--color-navy); color: var(--color-white); padding-block: 36px 18px; }
 .footer-inner { display: grid; grid-template-columns: 1.2fr 1fr 1fr 1fr 1.2fr; align-items: start; gap: 32px; }
 .footer-brand .brand { background: var(--color-white); border-radius: var(--radius-control); padding: 12px; width: fit-content; }
+.footer-brand .brand-logo { height: 64px; }
 .footer-brand > p { margin-top: 14px; }
 .footer-inner p, .footer-inner p span { color: #d7e3f4; font-size: 12px; }
 .footer-links { display: grid; gap: 9px; font-size: 13px; }
@@ -211,7 +219,7 @@ body { background: var(--color-background); color: var(--color-text); font-famil
 @media (max-width: 1100px) {
   .store-header .header-inner { gap: 20px; }
   .header-actions { gap: 14px; }
-  .store-header .brand-logo { width: 170px; }
+  .store-header .brand-logo { height: 50px; }
   .intro-content { padding: 32px; }
   .intro h1 { font-size: 40px; }
   .product-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
@@ -244,7 +252,8 @@ body { background: var(--color-background); color: var(--color-text); font-famil
   .storefront { padding-bottom: calc(76px + env(safe-area-inset-bottom, 0px)); }
   .service-strip { font-size: 10px; }
   .store-header .header-inner { display: flex; flex-wrap: wrap; gap: 12px; min-height: 0; padding-block: 12px; }
-  .store-header .brand-logo { width: 150px; }
+  .store-header .brand-logo { height: 44px; }
+  .store-header .brand-name { font-size: 16px; }
   .store-header .brand { order: 0; }
   .header-actions { order: 0; gap: 10px; }
   .header-search { order: 1; flex-basis: 100%; max-width: none; }
@@ -300,19 +309,24 @@ body { background: var(--color-background); color: var(--color-text); font-famil
   .catalog-filters select { font-size: 12px; }
   .product-grid { gap: 12px; }
   .product-card { border-radius: 12px; }
-  .product-visual, .product-on-offer .product-visual { height: 166px; margin: 5px 5px 0; padding: 22px 10px; border-radius: 8px; }
-  .catalog-product-image { height: 132px; }
+  /* Compact cards: a smaller image area and tighter gaps, so 3–4 products
+     (two rows of two) fit on a phone screen instead of one tall card. */
+  .product-visual, .product-on-offer .product-visual { height: 104px; margin: 5px 5px 0; padding: 12px 10px; border-radius: 8px; }
+  .catalog-product-image { height: 80px; }
   .unit-badge { font-size: 10px; }
   .offer-badge { font-size: 11px; padding: 3px 7px; }
-  .product-content { padding: 12px 10px; }
-  .product-card h3 { font-size: 15px; }
-  .product-meta { flex-wrap: wrap; font-size: 10px; }
+  .product-content { padding: 10px 12px; }
+  .product-card h3 { font-size: 15px; line-height: 1.45; }
+  .product-meta { flex-wrap: wrap; font-size: 10px; margin-bottom: 6px; }
   .product-meta .available, .product-meta .muted { padding: 1px 5px; }
   .product-card .sku { font-size: 10px; }
   .product-card .unit-description { font-size: 11px; }
-  .product-price .price { font-size: 23px; }
+  .product-price { margin-block: 8px 2px; }
+  .product-price .price { font-size: 19px; }
   .product-card small { font-size: 10px; }
   .product-card .previous-price, .product-card .offer-saving { font-size: 11px; }
+  .product-content > .cart-add { padding-top: 10px; }
+  .cart-add-feedback { min-height: 18px; }
   .cart-quantity { flex-wrap: wrap; font-size: 11px; gap: 6px; }
   .quantity-stepper { max-width: 100%; }
   .quantity-stepper button { width: 34px; min-height: 42px; }
@@ -328,7 +342,7 @@ body { background: var(--color-background); color: var(--color-text); font-famil
   .site-footer { padding-block: 28px 18px; }
   .footer-inner { gap: 28px 20px; }
   .footer-brand { grid-column: 1 / -1; display: flex; align-items: center; gap: 16px; }
-  .footer-brand .brand-logo { width: 135px; height: auto; display: block; }
+  .footer-brand .brand-logo { height: 56px; width: auto; display: block; }
   .footer-brand .brand-slogan { font-size: 9px; }
   .footer-brand > p { margin-top: 0; }
   .footer-links { gap: 10px; font-size: 12px; }
@@ -339,7 +353,8 @@ body { background: var(--color-background); color: var(--color-text); font-famil
   .footer-bottom { flex-direction: column; gap: 4px; font-size: 10px; }
 }
 @media (max-width: 359px) {
-  .store-header .brand-logo { width: 124px; }
+  .store-header .brand-logo { height: 40px; }
+  .store-header .brand-name { font-size: 15px; }
   .header-actions { gap: 6px; }
   .store-header nav { gap: 12px; font-size: 11px; }
   .intro h1 { font-size: 30px; }

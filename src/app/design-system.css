@@ -743,12 +743,16 @@ input::placeholder,textarea::placeholder { color:var(--muted); opacity:1; }
 .reorder-confirmation .button { white-space:normal; }
 @media(max-width:650px) { .reorder-confirmation { padding:21px; } .reorder-confirmation .button { width:100%; } }
 
-/* Approved Al-Ferdous identity; keep the original transparent artwork intact. */
+/* Agreed Al-Ferdous identity, option 1 (2026-12-08): warehouse mark beside
+   the wordmark as text. The invoice keeps the original transparent artwork. */
 .brand.brand-identity { display:flex; flex-direction:column; align-items:flex-start; gap:2px; line-height:1.2; flex-shrink:0; }
-.brand-identity .brand-logo,.invoice-logo { display:block; width:180px; height:auto; }
+.brand-identity .brand-lockup { display:flex; align-items:center; gap:10px; }
+.brand-identity .brand-logo { display:block; height:54px; width:auto; }
+.brand-identity .brand-name { font-size:20px; font-weight:800; color:var(--color-navy,#17365d); line-height:1.25; white-space:nowrap; }
+.invoice-logo { display:block; width:180px; height:auto; }
 .brand-identity .brand-slogan,.invoice-heading .brand-slogan { font-size:11px; font-weight:500; color:var(--muted); margin:0; }
 .invoice-heading .brand-slogan { margin:2px 0 8px; }
-@media(max-width:600px) { .brand-identity .brand-logo { width:144px; } .brand-identity .brand-slogan { font-size:10px; } }
+@media(max-width:600px) { .brand-identity .brand-logo { height:44px; } .brand-identity .brand-name { font-size:16px; } .brand-identity .brand-slogan { font-size:10px; } }
 
 /* Timed offers: a quiet blue shelf, with genuine per-unit savings. */
 .pricing-intro { color:var(--muted); margin-block:0 24px; max-width:70ch; }

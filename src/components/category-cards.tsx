@@ -4,13 +4,15 @@ import {Icon} from "@/components/icon";
 import {brandPackshots, brandPackshotSrc, type BrandPackshotId} from "@/components/brand-packshots";
 
 // Presentation only. Category names, IDs and filter destinations remain catalog data.
+// One packshot per tile: the hot-drinks tile shows tea (Coffee Mix has no
+// packshot), the cold-drinks tile shows a single Juhayna juice.
 function categoryImages(name: string): BrandPackshotId[] {
-  if (/ساخن|قهو|كوفي|كوفى|كافيه|بن أحمد|بن احمد/.test(name)) return ["ahmed-el-sheikh"];
+  if (/ساخن|قهو|كوفي|كوفى|كافيه/.test(name)) return ["lipton-tea-box"];
   if (/منظف|اوكسي|أوكسي/.test(name)) return ["oxi"];
   if (/سكر|غذائ|بقال/.test(name)) return ["alfanar-sugar"];
   if (/لبن|ألبان|البان|حليب|بخيره|بخيرة/.test(name)) return ["juhayna-milk", "bekhero-milk"];
-  if (/عصير|عصائر|جهين/.test(name)) return ["juhayna-juice", "juhayna-milk"];
-  if (/مشروب|غازي|بيبسي|كوكا|كولا/.test(name)) return ["juhayna-juice", "pepsi"];
+  if (/عصير|عصائر|جهين/.test(name)) return ["juhayna-juice"];
+  if (/مشروب|غازي|بيبسي|كوكا|كولا/.test(name)) return ["juhayna-juice"];
   return [];
 }
 
