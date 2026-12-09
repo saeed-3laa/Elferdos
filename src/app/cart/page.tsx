@@ -1,8 +1,12 @@
+import type { Metadata } from "next";
 import {AccountShell} from "@/components/account-shell";
 import {Checkout} from "@/components/checkout";
 import {requireCustomer} from "@/server/auth/customer";
 import {createSessionClient} from "@/server/supabase/session";
 import {getSupabaseConfig} from "@/server/config";
+import { PAGE_SEO } from "@/domain/seo";
+
+export const metadata: Metadata = PAGE_SEO["/cart"];
 export default async function CartPage(){
  if(!getSupabaseConfig())return <AccountShell title="السلة"><Checkout addresses={[]} signedIn={false}/></AccountShell>;
  const session=await createSessionClient();

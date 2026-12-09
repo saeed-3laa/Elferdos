@@ -1,9 +1,13 @@
+import type { Metadata } from "next";
 import Link from "next/link";
 import { AuthForm } from "@/components/account-forms";
 import { AccountShell } from "@/components/account-shell";
 import { StatusPanel } from "@/components/status-panel";
 import { getSupabaseConfig } from "@/server/config";
 import { nextParamFor, resolveLoginDestination } from "@/domain/login-redirect";
+import { PAGE_SEO } from "@/domain/seo";
+
+export const metadata: Metadata = PAGE_SEO["/login"];
 
 export default async function LoginPage({ searchParams }: { searchParams: Promise<{ notice?: string; next?: string }> }) {
   const { notice, next } = await searchParams;
