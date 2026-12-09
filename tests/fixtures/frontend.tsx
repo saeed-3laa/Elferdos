@@ -47,6 +47,10 @@ function AdminFixture() {
         <div className="table-scroll"><table className="admin-table"><thead><tr><th>المنتج</th><th>الحالة</th></tr></thead><tbody><tr><td>منتج تجريبي</td><td>متوفر</td></tr></tbody></table></div>
       </main><footer className="admin-footer">الفردوس — الإسكندرية</footer></div></div>;
 }
+const boxUnit = {
+  ...product, unit_id: "30000000-0000-4000-8000-000000000005", unit_name: "علبه",
+  pieces_per_unit: 12, minimum_quantity: 1, price_piastres: 7000, base_price_piastres: 7000,
+};
 function StoreFixture() {
   return <div className="storefront"><StoreHeader home /><main id="main" className="container store-main">
     <StoreHero categories={["مشروبات غازية", "مشروبات ساخنة", "منظفات"]}/>
@@ -55,7 +59,7 @@ function StoreFixture() {
     <div className="category-chips"><a className="is-selected" href="#products">كل الأقسام</a><a href="#products">قسم تجريبي</a></div>
     <form className="search-form"><label htmlFor="fixture-search">ابحث عن منتج</label><div><SearchInput id="fixture-search" scope="catalog" label="ابحث عن منتج" placeholder="اسم المنتج أو الكود" /><button className="button" type="button">بحث</button></div>
       <div className="catalog-filters"><label>القسم<select><option>كل الأقسام</option></select></label><label className="checkbox-label"><input type="checkbox" />المتاح فقط</label></div></form>
-    <div id="products"><CatalogView featured={<ProductCard item={product}/>}><ProductCard item={{ ...product, unit_id: "30000000-0000-4000-8000-000000000004", price_piastres:12000, available: false }} /></CatalogView></div>
+    <div id="products"><CatalogView featured={<ProductCard item={product} units={[boxUnit, product]} />}><ProductCard item={{ ...product, unit_id: "30000000-0000-4000-8000-000000000004", price_piastres:12000, available: false }} /></CatalogView></div>
     <StateSamples /><p className="catalog-disclaimer">الأسعار والتوافر يُراجعان قبل إرسال الطلب.</p>
   </main><StoreFooter/><MobileStoreNavigation /></div>;
 }
