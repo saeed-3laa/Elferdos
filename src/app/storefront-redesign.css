@@ -171,7 +171,17 @@ body { background: var(--color-background); color: var(--color-text); font-famil
 .product-content > .cart-add { border-top: 1px solid var(--color-border); padding-top: 14px; }
 /* The button must stay inside the card background: grid and flex items
    default to min-width auto, so in a narrow phone column the button's
-   intrinsic width (icon + label + padding) could push it past the card. */
+   intrinsic width (icon + label + padding) could push it past the card.
+   The real culprit at 360px was the quantity stepper, not the button: two
+   34px buttons + a 76px input = 146px of min-content, wider than the 132px
+   content box of a two-column card. That stretched the .cart-add grid's
+   implicit auto column to 146px, and the width:100% button followed it,
+   landing 1px past the card edge (RTL: the left edge). Pinning the column
+   with minmax(0, 1fr) and min-width:0 on the rows keeps the track inside
+   the card no matter which row is widest. */
+.cart-add { grid-template-columns: minmax(0, 1fr); }
+.cart-add .quantity-stepper { max-width: 100%; }
+.cart-quantity, .cart-add-feedback { min-width: 0; }
 .cart-action { min-width: 0; }
 .cart-add .button { background: var(--color-blue); color: var(--color-white); border: 1px solid var(--color-blue); min-height: 44px; border-radius: var(--radius-control); font-size: 13px; min-width: 0; }
 .cart-add .button:hover { background: var(--color-navy); border-color: var(--color-navy); }
@@ -334,7 +344,12 @@ body { background: var(--color-background); color: var(--color-text); font-famil
   .cart-quantity { flex-wrap: wrap; font-size: 11px; gap: 6px; }
   .quantity-stepper { max-width: 100%; }
   .quantity-stepper button { width: 34px; min-height: 42px; }
-  .cart-add .quantity-stepper input { min-height: 42px; }
+  /* Narrow stepper input: two 34px buttons + a 76px input = 146px, wider
+     than the 132px content box of a two-column card at 360px, which
+     stretched the .cart-add track and pushed the button past the card.
+     A 56px input makes the stepper 126px, so it fits the narrowest column
+     (and still shows a 5-digit quantity at the 16px mobile font size). */
+  .cart-add .quantity-stepper input { width: 56px; min-height: 42px; }
   .cart-add .button { font-size: 12px; padding-inline: 5px; }
   .offers-shelf { padding: 12px; margin-inline: -6px; border-radius: 14px; }
   .offers-shelf-heading { gap: 10px; margin-bottom: 16px; }

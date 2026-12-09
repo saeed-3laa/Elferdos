@@ -28,7 +28,7 @@ test("searches offer products and categories, selects with keyboard and invalida
   await page.screenshot({ path: info.outputPath("offer-search.png"), fullPage: true });
 });
 
-test("puts genuine offers in a distinct shelf with savings and preserves the closed cart", async ({ page }, info) => {
+test("puts genuine offers in a distinct shelf with savings and opens the cart on add", async ({ page }, info) => {
   await openOffersFixture(page, "store");
   const shelf = page.getByRole("region", { name: "عروض سارية لمحلك" });
   await expect(shelf.getByRole("article")).toHaveCount(1);
@@ -37,7 +37,13 @@ test("puts genuine offers in a distinct shelf with savings and preserves the clo
   await expect(page.getByRole("article")).toHaveCount(2);
   await shelf.hover();
   await shelf.getByRole("button", { name: "إضافة للسلة", exact: true }).click();
-  await expect(page.getByRole("dialog", { name: "سلتك", exact: true })).not.toBeVisible();
+  // Adding opens the cart drawer by itself so the buyer sees the final total.
+  const drawer = page.getByRole("dialog", { name: "سلتك", exact: true });
+  await expect(drawer).toBeVisible();
+  await expect(drawer).toContainText("الإجمالي النهائي بالسعر العام");
+  await expect(drawer).toContainText("١٠٠٫٠٠ ج.م.");
+  await drawer.getByRole("button", { name: "إغلاق السلة", exact: true }).click();
+  await expect(drawer).not.toBeVisible();
   await page.getByRole("button", { name: "قائمة مختصرة", exact: true }).click();
   await expect(page.locator(".catalog-results")).toHaveAttribute("data-view", "list");
   expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true);

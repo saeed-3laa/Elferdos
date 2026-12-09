@@ -89,8 +89,14 @@ for (const width of [320, 390, 768, 1440]) {
     await expect(page.locator(".product-unavailable").getByRole("button", {name: "غير متوفر حاليًا"})).toBeDisabled();
     await add.click();
     await expect(offer.getByRole("status")).toHaveText("تمت الإضافة للسلة");
-    await expect(page.getByRole("dialog", {name: "سلتك", exact: true})).not.toBeVisible();
+    // Adding opens the cart drawer by itself so the buyer sees the final total.
+    const drawer = page.getByRole("dialog", {name: "سلتك", exact: true});
+    await expect(drawer).toBeVisible();
+    await expect(drawer).toContainText("الإجمالي النهائي بالسعر العام");
+    await expect(drawer).toContainText("١٠٠٫٠٠ ج.م.");
     expect(await page.evaluate(() => JSON.parse(localStorage.getItem("ferdous-cart-v1") ?? "[]").length)).toBe(1);
+    await drawer.getByRole("button", {name: "إغلاق السلة", exact: true}).click();
+    await expect(drawer).not.toBeVisible();
     await expect(page.locator("html")).toHaveAttribute("dir", "rtl");
     expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true);
     await page.screenshot({path: info.outputPath(`commerce-grid-${width}.png`), fullPage: true});
