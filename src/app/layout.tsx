@@ -11,8 +11,9 @@ import {CartProvider} from "@/components/cart-provider";
 export const dynamic = "force-dynamic";
 
 export const metadata: Metadata = {
-  title: "مخزن الفردوس | طلبات الجملة",
+  title: "الفردوس لتجارة الجملة",
   description: "منتجات الجملة لأصحاب المحلات داخل الإسكندرية. كراتين وبالتات كاملة وتوصيل حتى المحل.",
+  icons: { icon: "/branding/favicon.png" },
 };
 
 export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {

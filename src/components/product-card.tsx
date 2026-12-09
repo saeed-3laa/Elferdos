@@ -1,6 +1,7 @@
 "use client";
 import { useState } from "react";
 import { formatEgp } from "@/domain/money";
+import { formatUnitContents } from "@/domain/catalog-groups";
 import type { CatalogItem } from "@/server/repositories/catalog";
 import Image from "next/image";
 import { productImageUrl } from "@/domain/product-images";
@@ -34,8 +35,8 @@ export function ProductCard({ item, units }: { item: CatalogItem; units?: Catalo
     </div>
     <h3>{item.name}</h3>
     <p className="sku">كود المنتج: <bdi>{item.sku}</bdi></p>
-    <p className="unit-description">{selected.unit_name} · {number.format(selected.pieces_per_unit)} قطعة داخلية<span>أقل كمية: {number.format(selected.minimum_quantity)} {selected.unit_name}</span></p>
-    {allUnits.length > 1 && <fieldset className="unit-options"><legend>اختار وحدة البيع</legend>{allUnits.map((unit) => <label key={unit.unit_id} className={`unit-option ${unit.unit_id === selected.unit_id ? "is-selected" : ""}`}><input type="radio" name={`unit-${item.product_id}`} value={unit.unit_id} checked={unit.unit_id === selected.unit_id} onChange={() => setSelectedUnitId(unit.unit_id)} /><span>سعر الـ{unit.unit_name}</span><small>{number.format(unit.pieces_per_unit)} قطعة</small><span className="unit-option-price">{formatEgp(unit.price_piastres)}</span></label>)}</fieldset>}
+    <p className="unit-description">{selected.unit_name} · {formatUnitContents(selected, allUnits, (value) => number.format(value))}<span>أقل كمية: {number.format(selected.minimum_quantity)} {selected.unit_name}</span></p>
+    {allUnits.length > 1 && <fieldset className="unit-options"><legend>اختار وحدة البيع</legend>{allUnits.map((unit) => <label key={unit.unit_id} className={`unit-option ${unit.unit_id === selected.unit_id ? "is-selected" : ""}`}><input type="radio" name={`unit-${item.product_id}`} value={unit.unit_id} checked={unit.unit_id === selected.unit_id} onChange={() => setSelectedUnitId(unit.unit_id)} /><span>سعر الـ{unit.unit_name}</span><small>{formatUnitContents(unit, allUnits, (value) => number.format(value))}</small><span className="unit-option-price">{formatEgp(unit.price_piastres)}</span></label>)}</fieldset>}
     <div className="product-price"><strong className="price">{formatEgp(selected.price_piastres)}</strong><span>للـ{selected.unit_name}</span></div>
     {onOffer && <p className="previous-price"><del>{formatEgp(selected.base_price_piastres)}</del> · {selected.price_label}</p>}
     {onOffer && <p className="offer-saving">وفّر {formatEgp(selected.base_price_piastres - selected.price_piastres)} في كل {selected.unit_name}</p>}

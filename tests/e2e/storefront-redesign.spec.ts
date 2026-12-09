@@ -19,6 +19,10 @@ for (const width of [320, 390, 768, 1440]) {
     const category = page.locator(".category-card").first();
     await expect(category).toHaveAttribute("href", /category=50000000-0000-4000-8000-000000000001#products/);
     await expect(category).toHaveAttribute("aria-current", "true");
+    // Category tiles name the section only — no product counts.
+    for (const card of await page.locator(".category-card").all()) {
+      await expect(card).not.toContainText(/\d+\s*منتج/);
+    }
     for (const img of await page.locator(".category-image img").all()) {
       await img.scrollIntoViewIfNeeded();
       await expect.poll(() => img.evaluate((element: HTMLImageElement) => element.complete && element.naturalWidth > 0)).toBe(true);
@@ -35,6 +39,8 @@ for (const width of [320, 390, 768, 1440]) {
     for (const logo of await page.locator(".brand-logo").all()) {
       await expect.poll(() => logo.evaluate((element: HTMLImageElement) => element.complete && element.naturalWidth > 0)).toBe(true);
     }
+    // Agreed logo option 1: warehouse mark with wheat laurels, not the old mark.
+    await expect(page.locator(".brand-logo").first()).toHaveAttribute("src", /ferdous-logo-mark\.webp/);
     await expect(page.locator(".intro h1")).toHaveText("جملة لمحلك، لحد بابك.");
     await expect(page.locator(".intro-copy")).toContainText("توصيل مجاني");
     await expect(page.locator(".intro-copy")).toContainText("كاش أو إنستا باي");
@@ -56,6 +62,21 @@ for (const width of [320, 390, 768, 1440]) {
     await expect(offer.locator(".cart-quantity")).toContainText("الكمية (علبه)");
     await offer.getByRole("radio", { name: /سعر الـكرتونة/ }).click();
     await expect(offer.locator(".product-price .price")).toContainText("١٠٠٫٠٠ ج.م.");
+    // A carton reads as the boxes inside it, never as hundreds of pieces.
+    await expect(offer.locator(".unit-options")).toContainText("٢ علبة");
+    await expect(offer.locator(".unit-options")).not.toContainText("٢٤ قطعة");
+    await expect(offer.locator(".unit-description")).toContainText("كرتونة · ٢ علبة");
+    // The add-to-cart button stays inside the card background.
+    const cardBox = await offer.boundingBox();
+    const buttonBox = await offer.locator(".cart-action .button").boundingBox();
+    expect(cardBox && buttonBox && buttonBox.x >= cardBox.x && buttonBox.y >= cardBox.y && buttonBox.x + buttonBox.width <= cardBox.x + cardBox.width && buttonBox.y + buttonBox.height <= cardBox.y + cardBox.height).toBe(true);
+    // Compact price picker: small rows, not tall cards.
+    if (width === 390) {
+      for (const option of await offer.locator(".unit-option").all()) {
+        expect((await option.boundingBox())!.height).toBeLessThanOrEqual(56);
+      }
+      expect(cardBox!.height).toBeLessThan(750);
+    }
     const add = offer.getByRole("button", {name: "إضافة للسلة", exact: true});
     await add.scrollIntoViewIfNeeded();
     await expect(offer.locator(".cart-action")).toHaveCSS("opacity", "1");
@@ -79,4 +100,21 @@ test("header search submits to the existing catalog query", async ({page}) => {
   await page.getByRole("combobox", {name: "ابحث في منتجات الجملة", exact: true}).fill("قهوة");
   await page.getByRole("button", {name: "بحث في المتجر", exact: true}).click();
   await expect.poll(() => new URL(page.url()).searchParams.get("q")).toBe("قهوة");
+});
+
+test("tab title names the business", async ({page}) => {
+  await page.goto("/");
+  await expect(page).toHaveTitle("الفردوس لتجارة الجملة");
+});
+
+test("hot-drinks tile shows tea and cold-drinks tile shows one Juhayna image", async ({page}) => {
+  await page.setViewportSize({width: 390, height: 1000});
+  await page.emulateMedia({reducedMotion: "reduce"});
+  await openFrontendFixture(page, "store");
+  const hotDrinks = page.locator(".category-card", {hasText: "مشروبات ساخنة"});
+  await expect(hotDrinks.locator("img")).toHaveCount(1);
+  await expect(hotDrinks.locator("img")).toHaveAttribute("src", /lipton-tea-box-cutout\.webp/);
+  const coldDrinks = page.locator(".category-card", {hasText: "مشروبات غازية"});
+  await expect(coldDrinks.locator("img")).toHaveCount(1);
+  await expect(coldDrinks.locator("img")).toHaveAttribute("src", /juhayna-juice\.webp/);
 });
